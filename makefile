@@ -1,5 +1,5 @@
 CXX = g++
-CXXFLAGS = -Wall -Werror -O3
+CXXFLAGS = -Wall 
 SRC = main.cpp profiler.cpp
 OBJ = $(SRC:.cpp=.o)
 SRCDIR = src
@@ -8,7 +8,7 @@ BUILDDIR = build
 all: $(BUILDDIR)/exe
 
 $(BUILDDIR)/exe: $(addprefix $(BUILDDIR)/, $(OBJ))
-	$(CXX) $(CXXFLAGS) $^ -o $@
+	$(CXX) $(CXXFLAGS) $^ -o $@ -static
 
 $(BUILDDIR)/%.o: $(SRCDIR)/%.cpp
 	@mkdir -p $(BUILDDIR)
